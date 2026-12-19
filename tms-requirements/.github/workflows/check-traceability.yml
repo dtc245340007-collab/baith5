@@ -1,0 +1,62 @@
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'  # 9h sáng thứ Hai hàng tuần (giờ VN UTC+7 = 02:00 UTC)
+  workflow_dispatch:      # Cho phép chạy thủ công bất kỳ lúc nào
+
+permissions:
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find orphan UC and unlabeled issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== Kiểm tra Traceability dự án TMS ==="
+
+          # 1. Phát hiện UC không có liên kết FEAT hợp lệ (vd: thiếu 'FEAT ID: FEAT-XX')
+          ORPHAN_UCS=$(gh issue list \
+            --label "use-case" \
+            --state all \
+            --limit 200 \
+            --json number,title,body \
+            --jq '.[] | select((.body // "") | test("FEAT ID:[[:space:]]*FEAT-[0-9]+") | not) | "- UC #\(.number): \(.title)"')
+
+          # 2. Phát hiện issue mở nhưng quên gán label phân loại
+          UNLABELED=$(gh issue list \
+            --state open \
+            --limit 200 \
+            --json number,title,labels \
+            --jq '.[] | select((.labels | length) == 0) | "- Issue #\(.number): \(.title)"')
+
+          {
+            echo "## Báo cáo kiểm tra Traceability (TMS)"
+            echo ""
+            if [ -n "$ORPHAN_UCS" ]; then
+              echo "### ⚠️ Cảnh báo: UC chưa liên kết FEAT cha"
+              echo "$ORPHAN_UCS"
+            else
+              echo "### ✅ Tất cả UC đều đã liên kết FEAT cha"
+            fi
+            echo ""
+            if [ -n "$UNLABELED" ]; then
+              echo "### ⚠️ Cảnh báo: Issue chưa được gán label"
+              echo "$UNLABELED"
+            else
+              echo "### ✅ Tất cả issue đang mở đều đã có label"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          cat "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$ORPHAN_UCS" ] || [ -n "$UNLABELED" ]; then
+            echo "::warning::Phát hiện GAP trong traceability hoặc issue thiếu label. Xem chi tiết ở Step Summary."
+            exit 1
+          fi

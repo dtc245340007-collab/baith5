@@ -1,0 +1,10 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets / env files (không bao giờ commit GitHub PAT)
+.env
+*.token
+*.log

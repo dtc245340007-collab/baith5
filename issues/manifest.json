@@ -1,0 +1,134 @@
+[
+  {
+    "number": 1,
+    "req_id": "NEED-01",
+    "type": "NEED",
+    "title": "[NEED-01] Tự động hóa đăng ký môn học và xếp thời khóa biểu",
+    "file": "issues/01-need-01.md",
+    "labels": ["NEED-01", "P0-Critical", "in-progress"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "In Development",
+    "state": "open"
+  },
+  {
+    "number": 2,
+    "req_id": "NEED-02",
+    "type": "NEED",
+    "title": "[NEED-02] Minh bạch thông tin đào tạo và tiến độ học tập",
+    "file": "issues/02-need-02.md",
+    "labels": ["NEED-02", "P1-High", "needs-analysis"],
+    "milestone": "Phase 2 — Enhanced",
+    "kanban_column": "In Analysis",
+    "state": "open"
+  },
+  {
+    "number": 3,
+    "req_id": "FEAT-01",
+    "type": "FEAT",
+    "title": "[FEAT] FEAT-01: Đăng ký môn học trực tuyến",
+    "file": "issues/03-feat-01.md",
+    "labels": ["feature", "NEED-01", "P0-Critical", "in-progress"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "In Development",
+    "state": "open"
+  },
+  {
+    "number": 4,
+    "req_id": "FEAT-02",
+    "type": "FEAT",
+    "title": "[FEAT] FEAT-02: Xếp thời khóa biểu tự động",
+    "file": "issues/04-feat-02.md",
+    "labels": ["feature", "NEED-01", "P1-High", "blocked"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "Backlog",
+    "state": "open"
+  },
+  {
+    "number": 5,
+    "req_id": "FEAT-03",
+    "type": "FEAT",
+    "title": "[FEAT] FEAT-03: Tra cứu chương trình đào tạo",
+    "file": "issues/05-feat-03.md",
+    "labels": ["feature", "NEED-02", "P2-Medium", "needs-analysis"],
+    "milestone": "Phase 2 — Enhanced",
+    "kanban_column": "In Analysis",
+    "state": "open"
+  },
+  {
+    "number": 6,
+    "req_id": "UC-DK-01",
+    "type": "UC",
+    "title": "[UC] UC-DK-01: Sinh viên đăng ký môn học",
+    "file": "issues/06-uc-dk-01.md",
+    "labels": ["use-case", "NEED-01", "P0-Critical", "in-progress"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "In Development",
+    "state": "open"
+  },
+  {
+    "number": 7,
+    "req_id": "UC-DK-02",
+    "type": "UC",
+    "title": "[UC] UC-DK-02: Sinh viên hủy đăng ký môn học",
+    "file": "issues/07-uc-dk-02.md",
+    "labels": ["use-case", "NEED-01", "P1-High", "ready-for-dev"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "Specified",
+    "state": "open"
+  },
+  {
+    "number": 8,
+    "req_id": "UC-DK-03",
+    "type": "UC",
+    "title": "[UC] UC-DK-03: Sinh viên xem lịch sử đăng ký môn học",
+    "file": "issues/08-uc-dk-03.md",
+    "labels": ["use-case", "NEED-01", "P2-Medium"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "Done",
+    "state": "closed"
+  },
+  {
+    "number": 9,
+    "req_id": "UC-DK-04",
+    "type": "UC",
+    "title": "[UC] UC-DK-04: Kiểm tra điều kiện tiên quyết và cảnh báo trùng lịch",
+    "file": "issues/09-uc-dk-04.md",
+    "labels": ["use-case", "NEED-01", "P0-Critical", "in-progress"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "In Review",
+    "state": "open"
+  },
+  {
+    "number": 10,
+    "req_id": "UC-TKB-01",
+    "type": "UC",
+    "title": "[UC] UC-TKB-01: Tự động xếp thời khóa biểu không trùng lịch",
+    "file": "issues/10-uc-tkb-01.md",
+    "labels": ["use-case", "NEED-01", "P1-High", "blocked"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "Backlog",
+    "state": "open"
+  },
+  {
+    "number": 11,
+    "req_id": "UC-CTDT-01",
+    "type": "UC",
+    "title": "[UC] UC-CTDT-01: Tra cứu khung chương trình đào tạo và điều kiện tiên quyết",
+    "file": "issues/11-uc-ctdt-01.md",
+    "labels": ["use-case", "NEED-02", "P2-Medium", "needs-analysis"],
+    "milestone": "Phase 2 — Enhanced",
+    "kanban_column": "In Analysis",
+    "state": "open"
+  },
+  {
+    "number": 12,
+    "req_id": "SUPL-P-01",
+    "type": "SUPL",
+    "title": "[SUPL] SUPL-P-01: Hiệu năng hệ thống — phản hồi <= 2s với 5.000 CCU",
+    "file": "issues/12-supl-p-01.md",
+    "labels": ["non-functional", "FURPS-P", "NEED-01", "P0-Critical", "ready-for-dev"],
+    "milestone": "Phase 1 — MVP",
+    "kanban_column": "Specified",
+    "state": "open"
+  }
+]

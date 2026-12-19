@@ -1,0 +1,64 @@
+{
+  "project_name": "TMS — Requirement Tracker",
+  "template": "Kanban",
+  "columns": [
+    {
+      "order": 1,
+      "name": "Backlog",
+      "description": "Yêu cầu đã được ghi nhận nhưng chưa được ưu tiên cho sprint/phase hiện tại hoặc đang bị blocked.",
+      "initial_issues": [4, 10]
+    },
+    {
+      "order": 2,
+      "name": "In Analysis",
+      "description": "BA đang phân tích, làm rõ, viết acceptance criteria.",
+      "initial_issues": [2, 5, 11]
+    },
+    {
+      "order": 3,
+      "name": "Specified",
+      "description": "Yêu cầu đã được đặc tả đầy đủ, sẵn sàng cho developer (Ready for Dev).",
+      "initial_issues": [7, 12]
+    },
+    {
+      "order": 4,
+      "name": "In Development",
+      "description": "Developer đang code (có branch/PR liên kết).",
+      "initial_issues": [1, 3, 6]
+    },
+    {
+      "order": 5,
+      "name": "In Review",
+      "description": "QA đang test; PR đang được review.",
+      "initial_issues": [9]
+    },
+    {
+      "order": 6,
+      "name": "Done",
+      "description": "Đã merge, đã deploy lên staging/production, đã verify.",
+      "initial_issues": [8]
+    }
+  ],
+  "built_in_automation": [
+    {
+      "name": "Auto-add to project",
+      "trigger": "Issue được tạo trong repo tms-requirements với filter: is:issue label:use-case",
+      "action": "Tự động thêm vào project và đặt cột Status = Backlog"
+    },
+    {
+      "name": "Item closed",
+      "trigger": "Issue hoặc PR trong project được đóng (closed)",
+      "action": "Tự động chuyển sang cột Done"
+    },
+    {
+      "name": "Pull request merged",
+      "trigger": "Pull request liên kết với issue được merge",
+      "action": "Tự động chuyển sang cột In Review"
+    },
+    {
+      "name": "Item reopened",
+      "trigger": "Issue đã đóng được mở lại (reopened)",
+      "action": "Tự động chuyển về cột In Analysis"
+    }
+  ]
+}

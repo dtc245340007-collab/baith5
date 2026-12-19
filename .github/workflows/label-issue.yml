@@ -1,0 +1,54 @@
+name: Auto-label new issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-assign type label and needs-analysis (excluding bug)
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const issue = context.payload.issue;
+            const title = (issue.title || '').trim();
+            const existingLabels = (issue.labels || []).map((l) => l.name.toLowerCase());
+            const labelsToAdd = new Set();
+
+            // Suy đoán label loại yêu cầu từ tiền tố tiêu đề nếu người tạo quên gán
+            if (/^\[FEAT\]/i.test(title) && !existingLabels.includes('feature')) {
+              labelsToAdd.add('feature');
+            } else if (/^\[UC\]/i.test(title) && !existingLabels.includes('use-case')) {
+              labelsToAdd.add('use-case');
+            } else if (/^\[SUPL\]/i.test(title) && !existingLabels.includes('non-functional')) {
+              labelsToAdd.add('non-functional');
+            } else if (/^\[CR\]/i.test(title) && !existingLabels.includes('change-request')) {
+              labelsToAdd.add('change-request');
+            } else if (/^\[BUG\]/i.test(title) && !existingLabels.includes('bug')) {
+              labelsToAdd.add('bug');
+            }
+
+            // Tự động gán 'needs-analysis' cho mọi issue mới TRỪ bug
+            const isBug = existingLabels.includes('bug') || labelsToAdd.has('bug');
+            if (!isBug && !existingLabels.includes('needs-analysis')) {
+              labelsToAdd.add('needs-analysis');
+            }
+
+            if (labelsToAdd.size > 0) {
+              const labels = Array.from(labelsToAdd);
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels
+              });
+              core.info(`Đã tự động gán label [${labels.join(', ')}] cho issue #${issue.number}.`);
+            } else {
+              core.info(`Không cần gán thêm label cho issue #${issue.number}.`);
+            }
